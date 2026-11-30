@@ -36,23 +36,23 @@ p,li{font-family:Arial;line-height:1.5}
 <h1>LEGALDESK</h1>
 <p>ATTORNEY DASHBOARD &nbsp;|&nbsp; ADMIN DASHBOARD FOR THEA</p>
 <div class="nav">
-<button onclick="showSec('home')">Tuis</button>
+<button onclick="showSec('home')">Home</button>
 <button onclick="showSec('attorney')">Attorney</button>
 <button onclick="showSec('admin')">Admin - Thea</button>
-<button onclick="showSec('prices')">Pryse</button>
-<button onclick="showSec('docs')">Versoek Diens</button>
+<button onclick="showSec('prices')">Pricing</button>
+<button onclick="showSec('docs')">Request Service</button>
 <button onclick="showSec('loginSec')">Login</button>
 </div>
 </div>
 <div id="home" class="section active">
 <div class="box">
-<h2>Welkom by LegalDesk</h2>
-<p>Jou professionele regsplatform - Dokumente, Kontrakte, Administrasie en Regsondersteuning.</p>
-<div class="card"><b>Regsdokumente</b><br><span class="small">Testamente, Eedverklarings, Volmagte</span></div>
-<div class="card"><b>Kontrakte</b><br><span class="small">Huur, Diens, Koop</span></div>
-<div class="card"><b>Egskeiding</b><br><span class="small">Volledige ondersteuning</span></div>
-<div class="card"><b>Besigheid</b><br><span class="small">Registrasie, Compliance</span></div>
-<button class="gold" onclick="showSec('prices')">Sien Pryse en Begin</button>
+<h2>Welcome to LegalDesk</h2>
+<p>Your professional legal platform - Documents, Contracts, Administration and Legal Support.</p>
+<div class="card"><b>Legal Documents</b><br><span class="small">Wills, Affidavits, Power of Attorney</span></div>
+<div class="card"><b>Contracts</b><br><span class="small">Rental, Service, Purchase</span></div>
+<div class="card"><b>Divorce</b><br><span class="small">Full support</span></div>
+<div class="card"><b>Business</b><br><span class="small">Registration, Compliance</span></div>
+<button class="gold" onclick="showSec('prices')">View Pricing and Get Started</button>
 </div>
 </div>
 <div id="attorney" class="section">
@@ -63,7 +63,7 @@ p,li{font-family:Arial;line-height:1.5}
 <div class="card"><b>My Cases</b><br><span class="small">5 Active - 2 Closed</span></div>
 <div class="card"><b>My Clients</b><br><span class="small">8 Clients - 3 New this month</span></div>
 <div class="footer">Logged in as Attorney - View All</div>
-<button onclick="showSec('docs')">New Case / Versoek</button>
+<button onclick="showSec('docs')">New Case / Request</button>
 </div>
 </div>
 <div id="admin" class="section">
@@ -77,49 +77,7 @@ p,li{font-family:Arial;line-height:1.5}
 </div>
 </div>
 <div id="prices" class="section">
-<div class="box"><h2>Pryse</h2>
-<div class="price-card"><h3>BASIES</h3><div class="price">R350</div><p><b>Eenmalig</b><br>1x Regsdokument<br>1x Konsultasie (30 min)</p><button onclick="requestService('Basies - R350')">Kies Basies</button></div>
-<div class="price-card"><h3>STANDAARD</h3><div class="price">R950</div><p><b>Eenmalig</b><br>3x Dokumente<br>Kontrak Opstel<br>1 Uur Konsultasie</p><button class="gold" onclick="requestService('Standaard - R950')">Kies Standaard</button></div>
-<div class="price-card"><h3>PREMIUM - BESIGHEID</h3><div class="price">R899</div><p><b>per maand</b><br>Onbeperkte Dokumente*<br>Kontrak Bestuur<br>Prioriteit Ondersteuning</p><button onclick="requestService('Premium - R899 per maand')">Kies Premium</button></div>
-</div>
-</div>
-<div id="docs" class="section">
-<div class="box"><h2>Versoek 'n Diens</h2>
-<input id="cName" placeholder="Jou volle naam">
-<input id="cPhone" placeholder="WhatsApp / Telefoon">
-<select id="cService"><option>Regsdokument</option><option>Kontrak</option><option>Egskeiding</option><option>Besigheid</option><option>Regsadministrasie</option></select>
-<textarea id="cMsg" placeholder="Vertel wat jy nodig het..."></textarea>
-<button class="gold" onclick="sendReq()">Stuur via WhatsApp</button>
-<p id="reqMsg" style="color:green;text-align:center"></p>
-</div>
-</div>
-<div id="loginSec" class="section">
-<div class="box"><h2>Login</h2>
-<input id="email" placeholder="Email" value="theajacobs42@gmail.com">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p class="small" style="text-align:center">Kliente hoef NIE in te log nie.</p>
-</div>
-</div>
-<div id="dashboard" class="box">
-<h2>LegalDesk Admin</h2><p>Hello Thea Jacobs</p>
-<div class="card"><h3>New Case</h3>
-<input id="caseName" placeholder="Client / Case name">
-<input id="caseType" placeholder="Case type e.g. Divorce">
-<button onclick="addCase()">Save Case</button></div>
-<div id="list"></div>
-<button onclick="logout()" style="background:#8A4A00">Logout</button>
-</div>
-<script>
-function showSec(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
-function requestService(pkg){document.getElementById('cMsg').value='Ek stel belang in: '+pkg;showSec('docs');alert('Jy het gekies: '+pkg);}
-function sendReq(){let n=document.getElementById('cName').value;let p=document.getElementById('cPhone').value;let s=document.getElementById('cService').value;let m=document.getElementById('cMsg').value;if(!n||!p){alert('Vul naam en telefoon in');return;}let t='Hallo LegalDesk! Ek is '+n+'. Ek het nodig: '+s+'. '+m;window.open('https://wa.me/27600000000?text='+encodeURIComponent(t),'_blank');document.getElementById('reqMsg').innerText='Versoek gereed!';}
-function login(){let e=document.getElementById('email').value.trim().toLowerCase();let p=document.getElementById('pass').value;if(e==='theajacobs42@gmail.com' && p==='Thea123'){localStorage.setItem('loggedin','yes');showDash();}else{alert('Wrong password. Use Thea123');}}
-function showDash(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelector('.header').style.display='none';document.getElementById('dashboard').style.display='block';showCases();}
-function showCases(){let c=JSON.parse(localStorage.getItem('cases')||'[]');document.getElementById('list').innerHTML=c.length?c.map(x=>'<div class="card"><b>'+x.name+'</b><br>'+x.type+'</div>').join(''):'<p>No cases yet.</p>';}
-function addCase(){let n=document.getElementById('caseName').value;let t=document.getElementById('caseType').value;if(!n){alert('Enter case name');return;}let c=JSON.parse(localStorage.getItem('cases')||'[]');c.push({name:n,type:t});localStorage.setItem('cases',JSON.stringify(c));document.getElementById('caseName').value='';document.getElementById('caseType').value='';showCases();}
-function logout(){localStorage.removeItem('loggedin');location.reload();}
-if(localStorage.getItem('loggedin')==='yes'){showDash();}
-</script>
-</body>
-</html>
+<div class="box"><h2>Pricing</h2>
+<div class="price-card"><h3>BASIC</h3><div class="price">R350</div><p><b>Once-off</b><br>1x Legal Document<br>1x Consultation (30 min)</p><button onclick="requestService('Basic - R350')">Choose Basic</button></div>
+<div class="price-card"><h3>STANDARD</h3><div class="price">R950</div><p><b>Once-off</b><br>3x Documents<br>Contract Drafting<br>1 Hour Consultation</p><button class="gold" onclick="requestService('Standard - R950')">Choose Standard</button></div>
+<div class="price-card"><h3>PREMIUM - BUSINESS</h3><div class="price">R899</div><p><b>per month</b><br>Unlimited Documents*<br>Contract Management<br>Priority Support</p><button onclick="requestService('Premium - R899
