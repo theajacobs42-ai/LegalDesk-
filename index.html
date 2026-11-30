@@ -1,75 +1,734 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LegalDesk</title>
-<style>
-body{font-family:Georgia,serif;background:#F5EFE6;margin:0;padding:0;color:#222}
-.header{background:linear-gradient(#8A8A8A,#5A5A5A);text-align:center;padding:30px 15px;color:white;border-bottom:4px solid #C9A86A}
-.header h1{font-size:42px;margin:0;letter-spacing:3px;font-weight:normal}
-.header p{margin:8px 0 0 0;font-family:Arial;font-size:13px;letter-spacing:1px;color:#F5EFE6}
-.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:15px}
-.nav button{width:auto;padding:10px 16px;background:#1A1A1A;color:#EADFCB;border:none;border-radius:20px;cursor:pointer;font-weight:bold;font-family:Arial}
-.box{background:white;max-width:520px;margin:15px auto;padding:22px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.08);border:1px solid #EADFCB}
-.card{background:#FFFDF8;border:1px solid #EADFCB;padding:16px;border-radius:10px;margin:12px 0;font-family:Arial}
-.dark{background:#1A1A1A;color:white;padding:18px;border-radius:10px;margin:12px 0}
-.dark h2{margin:0;font-size:28px;font-family:Arial}
-.badge{background:#EADFCB;color:#333;padding:4px 10px;border-radius:6px;font-size:12px;display:inline-block;font-family:Arial}
-.badge-green{background:#D4E8C8;color:#2E5A1A;padding:5px 12px;border-radius:20px;font-weight:bold;font-family:Arial}
-.badge-orange{background:#F5D5B8;color:#8A4A00;padding:5px 12px;border-radius:20px;font-weight:bold;font-family:Arial}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #D8CDB8;border-radius:8px;box-sizing:border-box;font-family:Arial;background:#FFFDF8}
-button{width:100%;padding:13px;background:#1A1A1A;color:#EADFCB;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:bold;font-family:Arial}
-button.gold{background:#C9A86A;color:white}
-.price-card{background:white;padding:20px;border-radius:12px;margin:14px 0;text-align:center;border:2px solid #C9A86A}
-.price{font-size:32px;font-weight:bold;font-family:Arial}
-.section{display:none}.section.active{display:block}
-#dashboard{display:none}
-.small{font-size:12px;color:#888;font-family:Arial}
-.footer{text-align:center;padding:12px;background:#EADFCB;color:#555;font-size:12px;border-radius:8px;margin:10px 0;font-family:Arial}
-h2{font-weight:normal}
-p,li{font-family:Arial;line-height:1.5}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#242426">
+  <meta name="description" content="LegalDesk - Legal services and practice management platform.">
+  <title>LegalDesk | Legal Management</title>
+  <style>
+    :root {
+      --gold: #C6A15B;
+      --gold-light: #E4CC91;
+      --silver: #C4C7CA;
+      --charcoal-silver: #55585D;
+      --dark: #242426;
+      --dark-2: #303034;
+      --cream: #F7F5F0;
+      --white: #FFFFFF;
+      --text: #292929;
+      --muted: #77777A;
+      --border: #DEDAD1;
+      --shadow: 0 8px 28px rgba(0,0,0,.07);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      background: var(--dark);
+      color: var(--white);
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 29px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .brand span { color: var(--gold); }
+
+    .brand small {
+      display: block;
+      font-family: Arial, sans-serif;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--silver);
+      font-weight: normal;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .nav button {
+      color: #E8E8E8;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 9px 12px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .nav button:hover, .nav button.active {
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .login-top {
+      background: var(--gold) !important;
+      color: var(--dark) !important;
+      font-weight: bold;
+      padding: 10px 18px !important;
+    }
+
+    .hero {
+      min-height: 410px;
+      padding: 75px 7%;
+      background: linear-gradient(110deg, rgba(30,30,32,.97), rgba(48,48,52,.92));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.12;
+      margin: 18px 0;
+      font-weight: normal;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero p {
+      max-width: 620px;
+      color: #D4D4D5;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      padding: 12px 22px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .btn-gold { background: var(--gold); color: var(--dark); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline { background: transparent; color: var(--gold-light); margin-left: 8px; }
+    .btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+    .section {
+      display: none;
+      padding: 55px 6%;
+      min-height: 470px;
+    }
+
+    .section.active { display: block; }
+
+    .section-heading {
+      text-align: center;
+      margin: 0 auto 35px;
+      max-width: 750px;
+    }
+
+    .section-heading .eyebrow { color: #947338; }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-size: 34px;
+      color: var(--dark);
+      margin: 8px 0;
+      font-weight: normal;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 7px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      margin: 8px 0;
+      color: var(--dark);
+    }
+
+    .card p { color: var(--muted); font-size: 14px; }
+    .card-icon { color: #A98643; font-size: 25px; }
+
+    .content-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 28px;
+      max-width: 850px;
+      margin: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .content-box h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      margin-top: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field { margin-bottom: 15px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #D4D1CA;
+      background: #FCFBF8;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(198,161,91,.3);
+      border-color: var(--gold);
+    }
+
+    textarea { min-height: 115px; resize: vertical; }
+
+    .form-note { color: var(--muted); font-size: 12px; margin-top: 12px; }
+
+    .notice {
+      background: #F3EEE2;
+      border-left: 4px solid var(--gold);
+      padding: 14px 17px;
+      margin: 18px 0;
+      font-size: 13px;
+      color: #514936;
+    }
+
+    .status {
+      display: none;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 4px;
+      background: #F3EEE2;
+      border: 1px solid var(--gold);
+      color: #514936;
+      font-size: 13px;
+    }
+
+    .status.show { display: block; }
+
+    .price-card { text-align: center; padding: 30px 22px; }
+
+    .price {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      color: #98763B;
+      margin: 18px 0;
+    }
+
+    .price-note { color: var(--muted); font-size: 12px; }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 17px;
+      margin-bottom: 25px;
+    }
+
+    .metric {
+      background: var(--dark-2);
+      color: var(--white);
+      padding: 22px;
+      border-radius: 6px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 25px;
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+    }
+
+    .metric span { font-size: 12px; color: var(--silver); }
+
+    .empty-state {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      border: 1px dashed #C9C4B9;
+      border-radius: 5px;
+      background: #FCFBF8;
+    }
+
+    .bank-details {
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 6px;
+      padding: 22px;
+      margin: 18px 0;
+    }
+
+    .bank-details h4 {
+      color: var(--gold-light);
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: 20px;
+    }
+
+    .bank-details p { margin: 7px 0; color: #E4E4E4; font-size: 14px; }
+    .bank-details strong { color: var(--gold-light); }
+
+    footer {
+      background: var(--dark);
+      color: var(--silver);
+      padding: 30px 6%;
+      text-align: center;
+      border-top: 3px solid var(--gold);
+      font-size: 13px;
+    }
+
+    footer .brand { font-size: 23px; margin-bottom: 10px; }
+    footer p { margin: 6px 0; }
+
+    .disclaimer {
+      max-width: 850px;
+      margin: 18px auto 0;
+      color: #B8B8B8;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .topbar { justify-content: center; text-align: center; }
+      .nav { width: 100%; }
+      .nav button { font-size: 12px; padding: 8px; }
+      .hero { padding: 55px 7%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .section { padding: 40px 5%; }
+      .btn-outline { margin: 10px 0 0; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="header">
-<h1>LEGALDESK</h1>
-<p>ATTORNEY DASHBOARD &nbsp;|&nbsp; ADMIN DASHBOARD FOR THEA</p>
-<div class="nav">
-<button onclick="showSec('home')">Home</button>
-<button onclick="showSec('attorney')">Attorney</button>
-<button onclick="showSec('admin')">Admin - Thea</button>
-<button onclick="showSec('prices')">Pricing</button>
-<button onclick="showSec('docs')">Request Service</button>
-<button onclick="showSec('loginSec')">Login</button>
-<div id="pay" class="section">
-<div class="box"><h2>Betaal Nou</h2>
-<p id="payAmount" class="small">Kies eers 'n pakket by Pricing</p>
-<label>Betaalmetode</label>
-<select id="payMethod">
-<option>EFT - Bank Oorplasing</option>
-<option>Kaart - Visa / Mastercard</option>
-<option>PayFast</option>
-</select>
-<div class="card"><b>Bank Besonderhede - EFT</b><br>
-Nedbank<br>
-LegalDesk (Pty) Ltd<br>
-Rek: **** 7842<br>
-Verwysing: Jou Naam + Pakket<br>
-<span class="badge">Verified</span></div>
-<input id="payName" placeholder="Jou naam">
-<input id="payRef" placeholder="Betalings verwysing">
-<button class="gold" onclick="sendPayment()">Ek Het Betaal - Stuur Bewys</button>
-<p id="payMsg" class="small"></p>
-</div></div>
-function sendPayment(){
-var n=document.getElementById('payName').value;
-if(!n){document.getElementById('payMsg').innerText='Vul asb jou naam in.';return;}
-document.getElementById('payMsg').innerText='Dankie '+n+'! Ons het jou betaling ontvang. Ons sal jou bewys verifieer en jou kontak.';
-}
-</div>
-</div>
-<div id="home" class="section active">
-<div class="box">
-<h2>Welcome to LegalDesk</h2>
-<button onclick="showSec('pay')">Betaal Nou</button>
+  <header class="topbar">
+    <div class="brand">
+      LEGAL<span>DESK</span>
+      <small>LEGAL SERVICES &amp; MANAGEMENT</small>
+    </div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-section="home">Home</button>
+      <button data-section="attorney">Attorney</button>
+      <button data-section="admin">Admin – Thea</button>
+      <button data-section="pricing">Pricing</button>
+      <button data-section="request">Request Service</button>
+      <button data-section="payments">EFT Payments</button>
+      <button class="login-top" data-section="login">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section active" style="padding:0;">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">Professional Legal Management</div>
+          <h1>LEGAL SERVICES.<br><span>MADE CLEARER.</span></h1>
+          <p>
+            A central platform for legal service requests, case administration
+            and professional workflow management.
+          </p>
+          <button class="btn btn-gold" onclick="showSection('request')">Request a Service</button>
+          <button class="btn btn-outline" onclick="showSection('pricing')">View Pricing</button>
+        </div>
+      </div>
+
+      <div style="padding:50px 6%;">
+        <div class="section-heading">
+          <div class="eyebrow">The LegalDesk Platform</div>
+          <h2>One organised place for legal services</h2>
+          <p>Access the relevant service areas and manage requests through a clear, structured platform.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">01</div>
+            <h3>Legal Service Requests</h3>
+            <p>Submit a request and provide the information needed for an initial assessment.</p>
+            <button class="btn btn-gold" onclick="showSection('request')">Get Started</button>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">02</div>
+            <h3>Attorney Dashboard</h3>
+            <p>A dedicated workspace concept for attorney-related administration.</p>
+            <button class="btn btn-gold" onclick="showSection('attorney')">Open Dashboard</button>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">03</div>
+            <h3>Administration</h3>
+            <p>A central administration area for managing platform operations.</p>
+            <button class="btn btn-gold" onclick="showSection('admin')">Open Admin</button>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">04</div>
+            <h3>Payments</h3>
+            <p>View EFT payment instructions and payment reference requirements.</p>
+            <button class="btn btn-gold" onclick="showSection('payments')">Payment Information</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="attorney" class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Professional Workspace</div>
+        <h2>Attorney Dashboard</h2>
+        <p>Workspace for authorised legal practitioners.</p>
+      </div>
+
+      <div class="content-box">
+        <div class="notice">
+          Secure attorney login, case records, document access and permissions
+          must be connected to the server before this area can be used for real client matters.
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="metric"><strong>—</strong><span>Assigned Matters</span></div>
+          <div class="metric"><strong>—</strong><span>Pending Requests</span></div>
+          <div class="metric"><strong>—</strong><span>Upcoming Tasks</span></div>
+        </div>
+
+        <h3>Attorney Workspace</h3>
+        <div class="empty-state">
+          <strong>No live case data connected.</strong>
+          <p>Case management will become available after secure backend integration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Platform Administration</div>
+        <h2>Admin Dashboard – Thea</h2>
+        <p>Central administration workspace for LegalDesk.</p>
+      </div>
+
+      <div class="content-box">
+        <div class="notice">
+          Administrator access must be protected by server-side authentication
+          and role permissions. This public page does not grant administrator access.
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="metric"><strong>—</strong><span>Registered Users</span></div>
+          <div class="metric"><strong>—</strong><span>Service Requests</span></div>
+          <div class="metric"><strong>—</strong><span>Payments to Verify</span></div>
+        </div>
+
+        <h3>Administration Modules</h3>
+        <div class="cards">
+          <article class="card">
+            <h3>User Management</h3>
+            <p>Manage authorised users and account permissions.</p>
+          </article>
+          <article class="card">
+            <h3>Service Management</h3>
+            <p>Review and administer incoming service requests.</p>
+          </article>
+          <article class="card">
+            <h3>Payment Verification</h3>
+            <p>Verify payments against actual bank receipts before activation.</p>
+          </article>
+          <article class="card">
+            <h3>Platform Settings</h3>
+            <p>Manage platform configuration and administration settings.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Transparent Information</div>
+        <h2>Pricing &amp; Service Enquiries</h2>
+        <p>Request a quotation for the service you require.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card price-card">
+          <div class="card-icon">01</div>
+          <h3>Initial Enquiry</h3>
+          <div class="price">Request a Quote</div>
+          <p>Tell us what assistance you require so that the relevant service and fees can be discussed.</p>
+          <button class="btn btn-gold" onclick="showSection('request')">Make an Enquiry</button>
+        </article>
+
+        <article class="card price-card">
+          <div class="card-icon">02</div>
+          <h3>Legal Services</h3>
+          <div class="price">Quote Based</div>
+          <p>Fees depend on the nature, complexity and scope of the requested service.</p>
+          <button class="btn btn-gold" onclick="showSection('request')">Request Details</button>
+        </article>
+
+        <article class="card price-card">
+          <div class="card-icon">03</div>
+          <h3>Professional Services</h3>
+          <div class="price">Quote Based</div>
+          <p>Any applicable professional fees and service conditions must be confirmed before work begins.</p>
+          <button class="btn btn-gold" onclick="showSection('request')">Contact LegalDesk</button>
+        </article>
+      </div>
+
+      <p class="price-note" style="text-align:center;margin-top:25px;">
+        No service fee is confirmed by this page. A quotation and applicable terms must be provided before payment is requested.
+      </p>
+    </section>
+
+    <section id="request" class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Start Here</div>
+        <h2>Request a Legal Service</h2>
+        <p>Provide your contact details and a brief description of your enquiry.</p>
+      </div>
+
+      <div class="content-box">
+        <form id="serviceForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="clientName">Full Name *</label>
+              <input id="clientName" name="clientName" required maxlength="100" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="clientEmail">Email Address *</label>
+              <input id="clientEmail" name="clientEmail" type="email" required maxlength="150" autocomplete="email">
+            </div>
+
+            <div class="field">
+              <label for="clientPhone">Contact Number</label>
+              <input id="clientPhone" name="clientPhone" type="tel" maxlength="30" autocomplete="tel">
+            </div>
+
+            <div class="field">
+              <label for="serviceType">Service Required *</label>
+              <select id="serviceType" name="serviceType" required>
+                <option value="">Select a service</option>
+                <option>Legal Consultation Enquiry</option>
+                <option>Contract Related Enquiry</option>
+                <option>Family Law Enquiry</option>
+                <option>Labour Law Enquiry</option>
+                <option>Property Related Enquiry</option>
+                <option>Document Preparation Enquiry</option>
+                <option>Other Legal Service</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="serviceDescription">Brief Description *</label>
+              <textarea id="serviceDescription" name="serviceDescription" required maxlength="2000"
+                placeholder="Briefly explain what service you are enquiring about. Do not include confidential information at this stage."></textarea>
+            </div>
+          </div>
+
+          <div class="notice">
+            Do not submit confidential documents, identity numbers, passwords
+            or sensitive case information through this demonstration form.
+          </div>
+
+          <button class="btn btn-gold" type="submit">Submit Enquiry</button>
+          <div id="serviceStatus" class="status" role="status"></div>
+          <p class="form-note">
+            This page currently has no connected submission server. The form will not send your enquiry to LegalDesk until backend integration is completed.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section id="payments" class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Payment Information</div>
+        <h2>EFT Payments</h2>
+        <p>Payment details must be confirmed before making a transfer.</p>
+      </div>
+
+      <div class="content-box">
+        <div class="bank-details">
+          <h4>LegalDesk EFT Account</h4>
+          <p><strong>Bank:</strong> Capitec Bank – to be confirmed for LegalDesk</p>
+          <p><strong>Account Type:</strong> To be confirmed</p>
+          <p><strong>Account Holder:</strong> Not yet confirmed</p>
+          <p><strong>Account Number:</strong> Not yet confirmed</p>
+          <p><strong>Branch Code:</strong> Not yet confirmed</p>
+          <p><strong>Payment Reference:</strong> Your Name + Invoice/Reference Number</p>
+        </div>
+
+        <div class="notice">
+          Do not pay into an account until LegalDesk has supplied and confirmed
+          its correct banking details and issued the applicable payment reference.
+          The account number belonging to Thea BusinessDesk is not used here.
+        </div>
+
+        <h3>Payment Verification</h3>
+        <p>
+          An EFT payment is not automatically verified when a client submits
+          a payment notification. Payment must be checked against the actual funds received in the correct account.
+        </p>
+
+        <div class="empty-state">
+          <strong>Payment verification is not connected yet.</strong>
+          <p>Secure payment notifications, proof-of-payment uploads and administrator verification require backend integration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="login" class="section">
+      <div class="section-heading">
+        <div class="eyebrow">Secure Access</div>
+        <h2>LegalDesk Login</h2>
+        <p>Sign-in interface for authorised users.</p>
+      </div>
+
+      <div class="content-box" style="max-width:480px;">
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" autocomplete="username" required>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+          </div>
+
+          <button class="btn btn-gold" type="submit">Sign In</button>
+          <div id="loginStatus" class="status" role="status"></div>
+          <p class="form-note">
+            Login is not active yet. Do not enter a real password on this demonstration page.
+            Secure authentication must be connected through the LegalDesk backend.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">LEGAL<span>DESK</span></div>
+    <p>Legal Services &amp; Management Platform</p>
+    <p>© <span id="year"></span> LegalDesk. All rights reserved.</p>
+    <div class="disclaimer">
+      LegalDesk is a platform for legal service enquiries and administration.
+      It is not, by itself, a law firm and does not automatically create an
+      attorney-client relationship. Legal advice and representation must be
+      provided by appropriately qualified and authorised legal practitioners.
+      Do not submit confidential information through this demonstration website.
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll(".section");
+      const buttons = document.querySelectorAll(".nav button");
+
+      sections.forEach(section => {
+        section.classList.toggle("active", section.id === sectionId);
+      });
+
+      buttons.forEach(button => {
+        button.classList.toggle("active", button.dataset.section === sectionId);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-section]").forEach(button => {
+      button.addEventListener("click", () => {
+        showSection(button.dataset.section);
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("serviceForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const status = document.getElementById("serviceStatus");
+      status.textContent =
+        "The form interface is working, but no enquiry has been sent. " +
+        "A secure LegalDesk submission service must be connected first.";
+      status.classList.add("show");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const status = document.getElementById("loginStatus");
+      status.textContent =
+        "Login is not connected. No account was authenticated. " +
+        "Please wait until secure server-side login is implemented.";
+      status.classList.add("show");
+    });
+  </script>
+</body>
+</html>
