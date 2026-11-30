@@ -5,84 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LegalDesk</title>
 <style>
-body{font-family:Arial;background:#F5EFE6;margin:0;padding:0;color:#222}
-.header{background:linear-gradient(#8A8A8A,#5A5A5A);text-align:center;padding:25px 15px;color:white;border-bottom:4px solid #C9A86A}
-.header h1{font-family:Georgia,serif;font-size:38px;margin:0;text-shadow:2px 2px 4px #000}
-.header p{margin:5px;color:#F5EFE6}
+body{font-family:Georgia,serif;background:#F5EFE6;margin:0;padding:0;color:#222}
+.header{background:linear-gradient(#8A8A8A,#5A5A5A);text-align:center;padding:30px 15px;color:white;border-bottom:4px solid #C9A86A}
+.header h1{font-size:42px;margin:0;letter-spacing:3px;font-weight:normal}
+.header p{margin:8px 0 0 0;font-family:Arial;font-size:13px;letter-spacing:1px;color:#F5EFE6}
 .nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:15px}
-.nav button{width:auto;padding:10px 14px;background:#1A1A1A;color:#EADFCB;border:none;border-radius:20px;cursor:pointer;font-weight:bold}
-.box{background:white;max-width:520px;margin:15px auto;padding:18px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,0.1);border:1px solid #EADFCB}
-.card{background:#FFFDF8;border:1px solid #EADFCB;padding:14px;border-radius:12px;margin:10px 0}
-.dark{background:#1A1A1A;color:white;padding:16px;border-radius:12px;margin:10px 0}
-.dark h2{margin:0;font-size:28px}
-.badge{background:#EADFCB;color:#333;padding:4px 10px;border-radius:6px;font-size:12px;display:inline-block}
-.badge-green{background:#D4E8C8;color:#2E5A1A;padding:5px 12px;border-radius:20px;font-weight:bold}
-.badge-orange{background:#F5D5B8;color:#8A4A00;padding:5px 12px;border-radius:20px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #D8CDB8;border-radius:10px;box-sizing:border-box;font-family:Arial;background:#FFFDF8}
-button{width:100%;padding:13px;background:#1A1A1A;color:#EADFCB;border:none;border-radius:10px;font-size:16px;cursor:pointer;font-weight:bold}
+.nav button{width:auto;padding:10px 16px;background:#1A1A1A;color:#EADFCB;border:none;border-radius:20px;cursor:pointer;font-weight:bold;font-family:Arial}
+.box{background:white;max-width:520px;margin:15px auto;padding:22px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.08);border:1px solid #EADFCB}
+.card{background:#FFFDF8;border:1px solid #EADFCB;padding:16px;border-radius:10px;margin:12px 0;font-family:Arial}
+.dark{background:#1A1A1A;color:white;padding:18px;border-radius:10px;margin:12px 0}
+.dark h2{margin:0;font-size:28px;font-family:Arial}
+.badge{background:#EADFCB;color:#333;padding:4px 10px;border-radius:6px;font-size:12px;display:inline-block;font-family:Arial}
+.badge-green{background:#D4E8C8;color:#2E5A1A;padding:5px 12px;border-radius:20px;font-weight:bold;font-family:Arial}
+.badge-orange{background:#F5D5B8;color:#8A4A00;padding:5px 12px;border-radius:20px;font-weight:bold;font-family:Arial}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #D8CDB8;border-radius:8px;box-sizing:border-box;font-family:Arial;background:#FFFDF8}
+button{width:100%;padding:13px;background:#1A1A1A;color:#EADFCB;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:bold;font-family:Arial}
 button.gold{background:#C9A86A;color:white}
-.price-card{background:white;padding:18px;border-radius:14px;margin:12px 0;text-align:center;border:2px solid #C9A86A}
-.price{font-size:32px;font-weight:bold}
+.price-card{background:white;padding:20px;border-radius:12px;margin:14px 0;text-align:center;border:2px solid #C9A86A}
+.price{font-size:32px;font-weight:bold;font-family:Arial}
 .section{display:none}.section.active{display:block}
 #dashboard{display:none}
-.small{font-size:12px;color:#888}
-.footer{text-align:center;padding:10px;background:#EADFCB;color:#555;font-size:12px;border-radius:10px;margin:10px 0}
+.small{font-size:12px;color:#888;font-family:Arial}
+.footer{text-align:center;padding:12px;background:#EADFCB;color:#555;font-size:12px;border-radius:8px;margin:10px 0;font-family:Arial}
+h2{font-weight:normal}
+p,li{font-family:Arial;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>LegalDesk</h1>
-<p>Attorney Dashboard • Admin Dashboard for Thea</p>
+<h1>LEGALDESK</h1>
+<p>ATTORNEY DASHBOARD &nbsp;|&nbsp; ADMIN DASHBOARD FOR THEA</p>
 <div class="nav">
-<button onclick="showSec('home')">🏠 Tuis</button>
-<button onclick="showSec('attorney')">👨‍💼 Attorney</button>
-<button onclick="showSec('admin')">👩‍💼 Admin - Thea</button>
-<button onclick="showSec('prices')">💰 Pryse</button>
-<button onclick="showSec('docs')">📁 Versoek Diens</button>
-<button onclick="showSec('loginSec')">🔐 Login</button>
+<button onclick="showSec('home')">Tuis</button>
+<button onclick="showSec('attorney')">Attorney</button>
+<button onclick="showSec('admin')">Admin - Thea</button>
+<button onclick="showSec('prices')">Pryse</button>
+<button onclick="showSec('docs')">Versoek Diens</button>
+<button onclick="showSec('loginSec')">Login</button>
 </div>
 </div>
 <div id="home" class="section active">
 <div class="box">
-<h2>Welkom by LegalDesk ⚖️</h2>
-<p>Jou professionele regsplatform - Dokumente, Kontrakte, Administrasie & Regsondersteuning.</p>
-<div class="card">✅ <b>Regsdokumente</b> - Testamente, Eedverklarings, Volmagte</div>
-<div class="card">✅ <b>Kontrakte</b> - Huur, Diens, Koop</div>
-<div class="card">✅ <b>Egskeiding</b> - Volledige ondersteuning</div>
-<div class="card">✅ <b>Besigheid</b> - Registrasie, Compliance</div>
-<button class="gold" onclick="showSec('prices')">Sien Pryse & Begin →</button>
+<h2>Welkom by LegalDesk</h2>
+<p>Jou professionele regsplatform - Dokumente, Kontrakte, Administrasie en Regsondersteuning.</p>
+<div class="card"><b>Regsdokumente</b><br><span class="small">Testamente, Eedverklarings, Volmagte</span></div>
+<div class="card"><b>Kontrakte</b><br><span class="small">Huur, Diens, Koop</span></div>
+<div class="card"><b>Egskeiding</b><br><span class="small">Volledige ondersteuning</span></div>
+<div class="card"><b>Besigheid</b><br><span class="small">Registrasie, Compliance</span></div>
+<button class="gold" onclick="showSec('prices')">Sien Pryse en Begin</button>
 </div>
 </div>
 <div id="attorney" class="section">
 <div class="box">
-<h2 style="text-align:center;font-family:Georgia">LegalDesk</h2>
+<h2 style="text-align:center">LEGALDESK</h2>
 <p style="text-align:center" class="small">Attorney Dashboard</p>
 <div class="dark"><h2>R2000 Paid</h2><span class="badge">This month</span></div>
-<div class="card">💼 <b>My Cases</b><br><span class="small">5 Active • 2 Closed</span></div>
-<div class="card">👥 <b>My Clients</b><br><span class="small">8 Clients • 3 New this month</span></div>
-<div class="footer">Logged in as Attorney • View All →</div>
-<button onclick="showSec('docs')">+ New Case / Versoek</button>
+<div class="card"><b>My Cases</b><br><span class="small">5 Active - 2 Closed</span></div>
+<div class="card"><b>My Clients</b><br><span class="small">8 Clients - 3 New this month</span></div>
+<div class="footer">Logged in as Attorney - View All</div>
+<button onclick="showSec('docs')">New Case / Versoek</button>
 </div>
 </div>
 <div id="admin" class="section">
 <div class="box">
-<h2 style="text-align:center;font-family:Georgia">LegalDesk</h2>
+<h2 style="text-align:center">LEGALDESK</h2>
 <p style="text-align:center" class="small">Admin Dashboard for Thea</p>
 <div class="card"><b>Attorneys Paid / Not Paid</b><br><br><span class="badge-green">Paid: 12</span> &nbsp; <span class="badge-orange">Not Paid: 3</span></div>
-<div class="card">✅ <b>EFT Proof Approvals</b><br><span class="small">3 Pending Approvals</span><br><span class="small">Awaiting verification • Updated 10min ago</span></div>
-<div class="card"><b>Bank Details</b><br>Nedbank • Account **** 7842<br><span class="badge">Verified</span></div>
+<div class="card"><b>EFT Proof Approvals</b><br><span class="small">3 Pending Approvals</span><br><span class="small">Awaiting verification - Updated 10min ago</span></div>
+<div class="card"><b>Bank Details</b><br>Nedbank - Account **** 7842<br><span class="badge">Verified</span></div>
 <div class="footer">System Status: All services online</div>
 </div>
 </div>
 <div id="prices" class="section">
-<div class="box"><h2>💰 Pryse</h2>
+<div class="box"><h2>Pryse</h2>
 <div class="price-card"><h3>BASIES</h3><div class="price">R350</div><p><b>Eenmalig</b><br>1x Regsdokument<br>1x Konsultasie (30 min)</p><button onclick="requestService('Basies - R350')">Kies Basies</button></div>
-<div class="price-card"><h3>STANDAARD ⭐</h3><div class="price">R950</div><p><b>Eenmalig</b><br>3x Dokumente<br>Kontrak Opstel<br>1 Uur Konsultasie</p><button class="gold" onclick="requestService('Standaard - R950')">Kies Standaard</button></div>
+<div class="price-card"><h3>STANDAARD</h3><div class="price">R950</div><p><b>Eenmalig</b><br>3x Dokumente<br>Kontrak Opstel<br>1 Uur Konsultasie</p><button class="gold" onclick="requestService('Standaard - R950')">Kies Standaard</button></div>
 <div class="price-card"><h3>PREMIUM - BESIGHEID</h3><div class="price">R899</div><p><b>per maand</b><br>Onbeperkte Dokumente*<br>Kontrak Bestuur<br>Prioriteit Ondersteuning</p><button onclick="requestService('Premium - R899 per maand')">Kies Premium</button></div>
 </div>
 </div>
 <div id="docs" class="section">
-<div class="box"><h2>📁 Versoek 'n Diens</h2>
+<div class="box"><h2>Versoek 'n Diens</h2>
 <input id="cName" placeholder="Jou volle naam">
 <input id="cPhone" placeholder="WhatsApp / Telefoon">
 <select id="cService"><option>Regsdokument</option><option>Kontrak</option><option>Egskeiding</option><option>Besigheid</option><option>Regsadministrasie</option></select>
@@ -92,7 +94,7 @@ button.gold{background:#C9A86A;color:white}
 </div>
 </div>
 <div id="loginSec" class="section">
-<div class="box"><h2>🔐 Login</h2>
+<div class="box"><h2>Login</h2>
 <input id="email" placeholder="Email" value="theajacobs42@gmail.com">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
@@ -100,8 +102,8 @@ button.gold{background:#C9A86A;color:white}
 </div>
 </div>
 <div id="dashboard" class="box">
-<h2>⚖️ LegalDesk Admin</h2><p>Hello Thea Jacobs 👋</p>
-<div class="card"><h3>➕ New Case</h3>
+<h2>LegalDesk Admin</h2><p>Hello Thea Jacobs</p>
+<div class="card"><h3>New Case</h3>
 <input id="caseName" placeholder="Client / Case name">
 <input id="caseType" placeholder="Case type e.g. Divorce">
 <button onclick="addCase()">Save Case</button></div>
