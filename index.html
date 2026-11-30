@@ -72,8 +72,96 @@ function addCase(){
   document.getElementById('successMsg').style.display='block';
   showCases();
 }
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegalDesk</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:20px}
+.box{background:white;color:black;max-width:400px;margin:30px auto;padding:20px;border-radius:12px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px}
+#dashboard{display:none}
+.card{background:white;color:black;padding:15px;border-radius:10px;margin:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.success{background:#dcfce7;color:#166534;padding:10px;border-radius:8px;text-align:center;margin:10px 0;font-weight:bold;display:none}
+.delBtn{background:#ef4444;margin-top:10px;padding:8px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div id="auth" class="box">
+<h2>⚖️ LegalDesk</h2>
+<p>Login to go to your dashboard</p>
+<input id="email" placeholder="Email" type="email" value="theajacobs42@gmail.com">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="login()">Login</button>
+<p id="msg" style="color:green;text-align:center"></p>
+<p style="font-size:12px;color:#666;text-align:center">Use: theajacobs42@gmail.com / Thea123</p>
+</div>
+
+<div id="dashboard">
+<div class="top"><h2>⚖️ LegalDesk</h2><button onclick="logout()" style="width:auto;padding:8px 15px;background:#ef4444">Logout</button></div>
+<p>Hello Thea Jacobs 👋</p>
+<div class="card">
+<h3>➕ New Case</h3>
+<input id="caseName" placeholder="Client name / Case name">
+<input id="caseType" placeholder="Case type e.g. Divorce">
+<button onclick="addCase()">Save Case</button>
+</div>
+<div id="successMsg" class="success">✅ Divorced Successfully!</div>
+<div id="list"></div>
+</div>
+
+<script>
+function login(){
+  let e=document.getElementById('email').value.trim().toLowerCase();
+  let p=document.getElementById('pass').value;
+  if(e==='theajacobs42@gmail.com' && p==='Thea123'){
+    localStorage.setItem('loggedin','yes');
+    showDash();
+  } else {
+    alert('Wrong password. Use Thea123');
+  }
+}
+function showDash(){
+  document.getElementById('auth').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  showCases();
+}
+function showCases(){
+  let cases=JSON.parse(localStorage.getItem('cases')||'[]');
+  document.getElementById('list').innerHTML=cases.length?cases.map((c,i)=>'<div class="card"><b>'+c.name+'</b><br>'+c.type+'<br><span style="color:green;font-weight:bold">✅ Divorced Successfully</span><br><button class="delBtn" onclick="deleteCase('+i+')">🗑️ Delete</button></div>').join(''):'<p>No cases yet.</p>';
+}
+function addCase(){
+  let n=document.getElementById('caseName').value;
+  let t=document.getElementById('caseType').value;
+  if(!n){alert('Enter case name');return;}
+  let cases=JSON.parse(localStorage.getItem('cases')||'[]');
+  cases.push({name:n,type:t});
+  localStorage.setItem('cases',JSON.stringify(cases));
+  document.getElementById('caseName').value='';
+  document.getElementById('caseType').value='';
+  document.getElementById('successMsg').style.display='block';
+  showCases();
+}
+function deleteCase(i){
+  if(!confirm('Are you sure you want to delete this case?')) return;
+  let cases=JSON.parse(localStorage.getItem('cases')||'[]');
+  cases.splice(i,1);
+  localStorage.setItem('cases',JSON.stringify(cases));
+  showCases();
+}
 function logout(){localStorage.removeItem('loggedin');location.reload();}
 if(localStorage.getItem('loggedin')==='yes'){showDash();}
 </script>
 </body>
+</html>
+function logout(){localStorage.removeItem('loggedin');location.reload();}
+if(localStorage.getItem('loggedin')==='yes'){showDash();}
+</script>
+</body>
+
 </html>
