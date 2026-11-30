@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalDesk - Login</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f172a;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px}
+.card{background:white;width:100%;max-width:400px;border-radius:16px;padding:25px}
+.logo{text-align:center}
+.logo h1{margin:0;color:#0f172a;font-size:28px}
+.logo p{color:#64748b;margin:5px 0 20px}
+h2{text-align:center;margin:0 0 5px}
+.sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:20px}
+label{font-size:13px;font-weight:bold;display:block;margin:12px 0 5px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+button{width:100%;padding:13px;background:#2563eb;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-top:18px}
+.switch{text-align:center;margin-top:15px;font-size:14px}
+.switch a{color:#2563eb;font-weight:bold}
+.hide{display:none}
+.msg{text-align:center;color:green;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo"><h1>LegalDesk</h1><p>Your Legal Workspace</p></div>
+<div id="loginBox">
+<h2>Welcome Back</h2><p class="sub">Login to your account</p>
+<label>Email</label><input id="loginEmail" type="email" placeholder="you@email.com">
+<label>Password</label><input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="switch">No account? <a onclick="showSignup()">Sign Up</a></p>
+</div>
+<div id="signupBox" class="hide">
+<h2>Create Account</h2><p class="sub">Join LegalDesk today</p>
+<label>Full Name</label><input id="suName" type="text" placeholder="Thea Jacobs">
+<label>Email</label><input id="suEmail" type="email" placeholder="you@email.com">
+<label>Password</label><input id="suPass" type="password" placeholder="Create password">
+<button onclick="signup()">Sign Up</button>
+<p class="switch">Already have account? <a onclick="showLogin()">Login</a></p>
+</div>
+<p id="msg" class="msg"></p>
+</div>
+<script>
+function showSignup(){document.getElementById('loginBox').classList.add('hide');document.getElementById('signupBox').classList.remove('hide')}
+function showLogin(){document.getElementById('signupBox').classList.add('hide');document.getElementById('loginBox').classList.remove('hide')}
+function signup(){let n=document.getElementById('suName').value;let e=document.getElementById('suEmail').value;let p=document.getElementById('suPass').value;if(!n||!e||!p){alert('Please fill in all fields');return}localStorage.setItem('legaldesk_user',JSON.stringify({name:n,email:e,pass:p}));document.getElementById('msg').innerText='Account created! Now login.';showLogin()}
+function login(){let e=document.getElementById('loginEmail').value;let p=document.getElementById('loginPass').value;let u=JSON.parse(localStorage.getItem('legaldesk_user')||'null');if(u&&u.email===e&&u.pass===p){document.getElementById('msg').innerText='Welcome '+u.name+'! Login successful.'}else{alert('Wrong email or password. Please Sign Up first.')}}
+</script>
+</body>
+</html>
