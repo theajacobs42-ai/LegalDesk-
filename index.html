@@ -74,3 +74,48 @@ if(localStorage.getItem('loggedin')==='yes'){showDash();}
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegalDesk</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:20px}
+.box{background:white;color:black;max-width:400px;margin:30px auto;padding:20px;border-radius:12px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px}
+#dashboard{display:none}
+.card{background:white;color:black;padding:15px;border-radius:10px;margin:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{background:#22c55e;color:white;padding:4px 10px;border-radius:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="auth" class="box">
+<h2>⚖️ LegalDesk</h2>
+<p>Login to go to your dashboard</p>
+<input id="email" placeholder="Email" type="email" value="theajacobs42@gmail.com">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="login()">Login</button>
+<p id="msg" style="color:green;text-align:center"></p>
+<p style="font-size:12px;color:#666;text-align:center">Use: theajacobs42@gmail.com / Thea123</p>
+</div>
+
+<div id="dashboard">
+<div class="top"><h2>⚖️ LegalDesk</h2><button onclick="logout()" style="width:auto;padding:8px 15px;background:#ef4444">Logout</button></div>
+<p>Hello Thea Jacobs 👋</p>
+<div class="card">
+<h3>➕ New Case</h3>
+<input id="caseName" placeholder="Client name / Case name">
+<input id="caseType" placeholder="Case type e.g. Divorce">
+<button onclick="addCase()">Save Case</button>
+</div>
+<div id="list"></div>
+</div>
+
+<script>
+function login(){
+  let e=document.getElementById('email').value.trim().toLowerCase();
+  let
