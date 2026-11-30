@@ -42,93 +42,34 @@ p,li{font-family:Arial;line-height:1.5}
 <button onclick="showSec('prices')">Pricing</button>
 <button onclick="showSec('docs')">Request Service</button>
 <button onclick="showSec('loginSec')">Login</button>
+<div id="pay" class="section">
+<div class="box"><h2>Betaal Nou</h2>
+<p id="payAmount" class="small">Kies eers 'n pakket by Pricing</p>
+<label>Betaalmetode</label>
+<select id="payMethod">
+<option>EFT - Bank Oorplasing</option>
+<option>Kaart - Visa / Mastercard</option>
+<option>PayFast</option>
+</select>
+<div class="card"><b>Bank Besonderhede - EFT</b><br>
+Nedbank<br>
+LegalDesk (Pty) Ltd<br>
+Rek: **** 7842<br>
+Verwysing: Jou Naam + Pakket<br>
+<span class="badge">Verified</span></div>
+<input id="payName" placeholder="Jou naam">
+<input id="payRef" placeholder="Betalings verwysing">
+<button class="gold" onclick="sendPayment()">Ek Het Betaal - Stuur Bewys</button>
+<p id="payMsg" class="small"></p>
+</div></div>
+function sendPayment(){
+var n=document.getElementById('payName').value;
+if(!n){document.getElementById('payMsg').innerText='Vul asb jou naam in.';return;}
+document.getElementById('payMsg').innerText='Dankie '+n+'! Ons het jou betaling ontvang. Ons sal jou bewys verifieer en jou kontak.';
+}
 </div>
 </div>
 <div id="home" class="section active">
 <div class="box">
 <h2>Welcome to LegalDesk</h2>
-<p>Your professional legal platform - Documents, Contracts, Administration and Legal Support.</p>
-<div class="card"><b>Legal Documents</b><br><span class="small">Wills, Affidavits, Power of Attorney</span></div>
-<div class="card"><b>Contracts</b><br><span class="small">Rental, Service, Purchase</span></div>
-<div class="card"><b>Divorce</b><br><span class="small">Full support</span></div>
-<div class="card"><b>Business</b><br><span class="small">Registration, Compliance</span></div>
-<button class="gold" onclick="showSec('prices')">View Pricing and Get Started</button>
-</div>
-</div>
-<div id="attorney" class="section">
-<div class="box">
-<h2 style="text-align:center">LEGALDESK</h2>
-<p style="text-align:center" class="small">Attorney Dashboard</p>
-<div class="dark"><h2>R2000 Paid</h2><span class="badge">This month</span></div>
-<div class="card"><b>My Cases</b><br><span class="small">5 Active - 2 Closed</span></div>
-<div class="card"><b>My Clients</b><br><span class="small">8 Clients - 3 New this month</span></div>
-<div class="footer">Logged in as Attorney - View All</div>
-<button onclick="showSec('docs')">New Case / Request</button>
-</div>
-</div>
-<div id="admin" class="section">
-<div class="box">
-<h2 style="text-align:center">LEGALDESK</h2>
-<p style="text-align:center" class="small">Admin Dashboard for Thea</p>
-<div class="card"><b>Attorneys Paid / Not Paid</b><br><br><span class="badge-green">Paid: 12</span> &nbsp; <span class="badge-orange">Not Paid: 3</span></div>
-<div class="card"><b>EFT Proof Approvals</b><br><span class="small">3 Pending Approvals</span><br><span class="small">Awaiting verification - Updated 10min ago</span></div>
-<div class="card"><b>Bank Details</b><br>Nedbank - Account **** 7842<br><span class="badge">Verified</span></div>
-<div class="footer">System Status: All services online</div>
-</div>
-</div>
-<div id="prices" class="section">
-<div class="box"><h2>Pricing</h2>
-<div class="price-card"><h3>BASIC</h3><div class="price">R350</div><p><b>Once-off</b><br>1x Legal Document<br>1x Consultation (30 min)</p><button onclick="requestService('Basic - R350')">Choose Basic</button></div>
-<div class="price-card"><h3>STANDARD</h3><div class="price">R950</div><p><b>Once-off</b><br>3x Documents<br>Contract Drafting<br>1 Hour Consultation</p><button class="gold" onclick="requestService('Standard - R950')">Choose Standard</button></div>
-Premium - R899')">Choose Premium</button></div>
-</div></div>
-
-<div id="docs" class="section">
-<div class="box"><h2>Request Service</h2>
-<p id="selectedService" class="small">Kies 'n pakket hierbo</p>
-<input id="clientName" placeholder="Jou naam">
-<input id="clientPhone" placeholder="Jou foonnommer">
-<select id="serviceType"><option>Legal Document</option><option>Contract</option><option>Divorce</option><option>Business</option></select>
-<textarea id="serviceMsg" placeholder="Vertel ons wat jy nodig het..."></textarea>
-<button class="gold" onclick="sendRequest()">Stuur Versoek</button>
-<p id="requestMsg" class="small"></p>
-</div></div>
-
-<div id="loginSec" class="section">
-<div class="box"><h2>Login</h2>
-<input id="loginEmail" placeholder="Email">
-<input id="loginPass" type="password" placeholder="Wagwoord">
-<button class="gold" onclick="doLogin()">Login</button>
-<p id="loginMsg" class="small"></p>
-</div></div>
-
-<div id="dashboard" class="box"><h2>Welkom terug, Thea</h2><p>Jy is nou ingeteken.</p><button onclick="showSec('home')">Terug na Home</button></div>
-
-<script>
-function showSec(id){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById('dashboard').style.display='none';
-var el=document.getElementById(id);
-if(el) el.classList.add('active');
-window.scrollTo(0,0);
-}
-function requestService(name){
-document.getElementById('selectedService').innerText='Gekies: '+name;
-showSec('docs');
-}
-function sendRequest(){
-var n=document.getElementById('clientName').value;
-if(!n){document.getElementById('requestMsg').innerText='Vul asb jou naam in.';return;}
-document.getElementById('requestMsg').innerText='Dankie '+n+'! Jou versoek is gestuur. Ons kontak jou.';
-}
-function doLogin(){
-var e=document.getElementById('loginEmail').value;
-if(!e){document.getElementById('loginMsg').innerText='Vul asb jou email in.';return;}
-document.getElementById('loginMsg').innerText='Welkom!';
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById('dashboard').style.display='block';
-}
-</script>
-</body>
-</html>
-<div class="price-card"><h3>PREMIUM - BUSINESS</h3><div class="price">R899</div><p><b>per month</b><br>Unlimited Documents*<br>Contract Management<br>Priority Support</p><button onclick="requestService('Premium - R899')">Choose Premium</button></div>
+<button onclick="showSec('pay')">Betaal Nou</button>
