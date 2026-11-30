@@ -18,22 +18,22 @@ button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border
 
 <div id="auth" class="box">
 <h2>⚖️ LegalDesk</h2>
-<p>Login om na jou dashboard te gaan</p>
+<p>Login to go to your dashboard</p>
 <input id="email" placeholder="Email" type="email" value="theajacobs42@gmail.com">
 <input id="pass" placeholder="Password" type="password">
 <button onclick="login()">Login</button>
 <p id="msg" style="color:green;text-align:center"></p>
-<p style="font-size:12px;color:#666;text-align:center">Gebruik: theajacobs42@gmail.com / Thea123</p>
+<p style="font-size:12px;color:#666;text-align:center">Use: theajacobs42@gmail.com / Thea123</p>
 </div>
 
 <div id="dashboard">
 <div class="top"><h2>⚖️ LegalDesk</h2><button onclick="logout()" style="width:auto;padding:8px 15px;background:#ef4444">Logout</button></div>
-<p>Hallo Thea Jacobs 👋</p>
+<p>Hello Thea Jacobs 👋</p>
 <div class="card">
-<h3>➕ Nuwe Saak</h3>
-<input id="caseName" placeholder="Kliënt naam / Saak naam">
-<input id="caseType" placeholder="Tipe saak bv. Egskeiding">
-<button onclick="addCase()">Stoor Saak</button>
+<h3>➕ New Case</h3>
+<input id="caseName" placeholder="Client name / Case name">
+<input id="caseType" placeholder="Case type e.g. Divorce">
+<button onclick="addCase()">Save Case</button>
 </div>
 <div id="list"></div>
 </div>
@@ -46,7 +46,7 @@ function login(){
     localStorage.setItem('loggedin','yes');
     showDash();
   } else {
-    alert('Verkeerde password. Gebruik Thea123');
+    alert('Wrong password. Use Thea123');
   }
 }
 function showDash(){
@@ -56,12 +56,12 @@ function showDash(){
 }
 function showCases(){
   let cases=JSON.parse(localStorage.getItem('cases')||'[]');
-  document.getElementById('list').innerHTML=cases.length?cases.map(c=>'<div class="card"><b>'+c.name+'</b><br>'+c.type+'</div>').join(''):'<p>Nog geen sake nie.</p>';
+  document.getElementById('list').innerHTML=cases.length?cases.map(c=>'<div class="card"><b>'+c.name+'</b><br>'+c.type+'</div>').join(''):'<p>No cases yet.</p>';
 }
 function addCase(){
   let n=document.getElementById('caseName').value;
   let t=document.getElementById('caseType').value;
-  if(!n){alert('Tik saak naam');return;}
+  if(!n){alert('Enter case name');return;}
   let cases=JSON.parse(localStorage.getItem('cases')||'[]');
   cases.push({name:n,type:t});
   localStorage.setItem('cases',JSON.stringify(cases));
