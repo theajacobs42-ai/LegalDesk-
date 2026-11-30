@@ -12,6 +12,7 @@ button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border
 #dashboard{display:none}
 .card{background:white;color:black;padding:15px;border-radius:10px;margin:10px 0}
 .top{display:flex;justify-content:space-between;align-items:center}
+.success{background:#dcfce7;color:#166534;padding:10px;border-radius:8px;text-align:center;margin:10px 0;font-weight:bold;display:none}
 </style>
 </head>
 <body>
@@ -35,6 +36,7 @@ button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border
 <input id="caseType" placeholder="Case type e.g. Divorce">
 <button onclick="addCase()">Save Case</button>
 </div>
+<div id="successMsg" class="success">✅ Divorced Successfully!</div>
 <div id="list"></div>
 </div>
 
@@ -56,7 +58,7 @@ function showDash(){
 }
 function showCases(){
   let cases=JSON.parse(localStorage.getItem('cases')||'[]');
-  document.getElementById('list').innerHTML=cases.length?cases.map(c=>'<div class="card"><b>'+c.name+'</b><br>'+c.type+'</div>').join(''):'<p>No cases yet.</p>';
+  document.getElementById('list').innerHTML=cases.length?cases.map(c=>'<div class="card"><b>'+c.name+'</b><br>'+c.type+'<br><span style="color:green;font-weight:bold">✅ Divorced Successfully</span></div>').join(''):'<p>No cases yet.</p>';
 }
 function addCase(){
   let n=document.getElementById('caseName').value;
@@ -67,6 +69,7 @@ function addCase(){
   localStorage.setItem('cases',JSON.stringify(cases));
   document.getElementById('caseName').value='';
   document.getElementById('caseType').value='';
+  document.getElementById('successMsg').style.display='block';
   showCases();
 }
 function logout(){localStorage.removeItem('loggedin');location.reload();}
