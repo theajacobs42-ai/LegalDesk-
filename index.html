@@ -50,3 +50,102 @@ function login(){let e=document.getElementById('loginEmail').value;let p=documen
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegalDesk</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:20px}
+.box{background:white;color:black;max-width:400px;margin:20px auto;padding:20px;border-radius:12px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px}
+.link{color:#2563eb;text-align:center;margin-top:10px;cursor:pointer}
+#dashboard{display:none}
+.card{background:white;color:black;padding:15px;border-radius:10px;margin:10px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<div id="auth" class="box">
+<h2 id="title">Welcome Back</h2>
+<input id="name" placeholder="Full Name" style="display:none">
+<input id="email" placeholder="Email" type="email">
+<input id="pass" placeholder="Password" type="password">
+<button onclick="go()">Login</button>
+<p id="msg" style="color:green;text-align:center"></p>
+<p class="link" onclick="toggle()">No account? Sign Up</p>
+</div>
+
+<div id="dashboard">
+<div class="top"><h2>⚖️ LegalDesk</h2><button onclick="logout()" style="width:auto;padding:8px 15px;background:#ef4444">Logout</button></div>
+<p id="welcome"></p>
+<div class="card">
+<h3>➕ Nuwe Saak</h3>
+<input id="caseName" placeholder="Kliënt naam / Saak naam">
+<input id="caseType" placeholder="Tipe saak bv. Egskeiding">
+<button onclick="addCase()">Stoor Saak</button>
+</div>
+<div id="list"></div>
+</div>
+
+<script>
+let isSignup=false;
+function toggle(){
+  isSignup=!isSignup;
+  document.getElementById('title').innerText=isSignup?'Create Account':'Welcome Back';
+  document.getElementById('name').style.display=isSignup?'block':'none';
+  document.querySelector('button').innerText=isSignup?'Sign Up':'Login';
+}
+function go(){
+  let email=document.getElementById('email').value.trim().toLowerCase();
+  let pass=document.getElementById('pass').value;
+  let name=document.getElementById('name').value;
+  let users=JSON.parse(localStorage.getItem('users')||'[]');
+  if(isSignup){
+    if(!email||!pass){alert('Vul email en password in');return;}
+    if(users.find(u=>u.email===email)){alert('Account bestaan al. Login nou.');toggle();return;}
+    users.push({name:name||'Thea',email:email,pass:pass});
+    localStorage.setItem('users',JSON.stringify(users));
+    alert('Account created! Now login.');
+    toggle();return;
+  } else {
+    let u=users.find(x=>x.email===email && x.pass===pass);
+    if(!u){alert('Wrong email or password. Probeer weer of Sign Up.');return;}
+    localStorage.setItem('current',JSON.stringify(u));
+    showDashboard(u);
+  }
+}
+function showDashboard(u){
+  document.getElementById('auth').style.display='none';
+  document.getElementById('dashboard').style.display='block';
+  document.getElementById('welcome').innerText='Hallo '+u.name+' 👋 Jou sake:';
+  showCases();
+}
+function showCases(){
+  let cases=JSON.parse(localStorage.getItem('cases')||'[]');
+  let html=cases.length?cases.map(c=>'<div class="card"><b>'+c.name+'</b><br>'+c.type+'</div>').join(''):'<p>Nog geen sake nie. Voeg een bo by.</p>';
+  document.getElementById('list').innerHTML=html;
+}
+function addCase(){
+  let n=document.getElementById('caseName').value;
+  let t=document.getElementById('caseType').value;
+  if(!n){alert('Tik saak naam');return;}
+  let cases=JSON.parse(localStorage.getItem('cases')||'[]');
+  cases.push({name:n,type:t});
+  localStorage.setItem('cases',JSON.stringify(cases));
+  document.getElementById('caseName').value='';
+  document.getElementById('caseType').value='';
+  showCases();
+}
+function logout(){
+  localStorage.removeItem('current');
+  location.reload();
+}
+let cur=JSON.parse(localStorage.getItem('current')||'null');
+if(cur){showDashboard(cur);}
+</script>
+</body>
+</html>
